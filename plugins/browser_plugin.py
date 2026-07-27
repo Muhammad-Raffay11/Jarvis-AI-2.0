@@ -2,25 +2,33 @@
 Browser Plugin
 
 Author: Muhammad Raffay
-Project: Jarvis AI Assistant v2.0
+Project: Jarvis AI Assistant v2.1.0
 """
 
 import webbrowser
 
-from core.logger import log_info
-from core.router import CommandRouter
 from plugins.base_plugin import BasePlugin
+from core.logger import log_info
 
 
 class BrowserPlugin(BasePlugin):
 
-    def register(self, router: CommandRouter) -> None:
+    name = "Browser Plugin"
+    version = "2.1.0"
+    author = "Muhammad Raffay"
+    description = "Open websites using the default browser."
 
-        router.register("google", self.open_google)
-        router.register("youtube", self.open_youtube)
-        router.register("github", self.open_github)
+    def __init__(self):
 
-    def open_google(self) -> None:
+        super().__init__()
+
+        self.commands = {
+            "google": self.open_google,
+            "youtube": self.open_youtube,
+            "github": self.open_github,
+        }
+
+    def open_google(self):
 
         log_info("Opening Google")
 
@@ -28,7 +36,7 @@ class BrowserPlugin(BasePlugin):
 
         webbrowser.open("https://www.google.com")
 
-    def open_youtube(self) -> None:
+    def open_youtube(self):
 
         log_info("Opening YouTube")
 
@@ -36,7 +44,7 @@ class BrowserPlugin(BasePlugin):
 
         webbrowser.open("https://www.youtube.com")
 
-    def open_github(self) -> None:
+    def open_github(self):
 
         log_info("Opening GitHub")
 
